@@ -1,0 +1,11 @@
+01_content-and-audit/
+  content-master.xlsx
+  source-table.xlsx
+  change-log.md
+02_selected-illustrations/
+  image-index.csv
+  approved-assets/
+03_editable-master/
+  card-deck.pptx
+  reading-deck.pptx
+delivery-notes.md

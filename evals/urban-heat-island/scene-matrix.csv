@@ -1,0 +1,5 @@
+scene_id,chapter,narrative_function,science_question,action,tool,environment,viewpoint,subject_scale,negative_space,crop_targets,avoid_overlap_with,status
+UHI-01,测量空气,建立人物与研究任务,街道上测到的空气温度如何比较,沿固定路线缓慢移动采样,盾式空气温湿度传感器与数据记录器,树荫和日晒道路,眼平三分之四侧面,全身,右上留白,4:5/1:1,UHI-02;UHI-03,approved
+UHI-02,测量地表,区分空气和地表温度,红外测温仪测到的是什么,指向路面并记录,手持红外地表温度计与空白记录板,铺装与种植带边界,俯拍,全身,右下铺装留白,4:5/1:1,UHI-01;UHI-03,approved
+UHI-03,绿色屋顶,说明监测位置与结论边界,屋顶监测怎样避免明显干扰,读取固定传感器数据,盾式空气传感器与数据记录器,绿色屋顶和远离传感器的空调排风,仰拍,全身,上部暖米留白,4:5,UHI-01;UHI-02,approved-v2
+

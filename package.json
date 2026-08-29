@@ -1,0 +1,11 @@
+{
+  "name": "science-illustration-pipeline-skill",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node science-illustration-pipeline/scripts/validate_skill.mjs science-illustration-pipeline"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

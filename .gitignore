@@ -1,0 +1,6 @@
+# 本机原始档案包含账户、链接和路径，只保留脱敏版进入 Git。
+conversation-archive/*私密原文.md
+private-archive/
+.DS_Store
+Thumbs.db
+

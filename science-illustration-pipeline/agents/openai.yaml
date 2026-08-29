@@ -1,0 +1,7 @@
+interface:
+  display_name: "科普插画工作流"
+  short_description: "从视觉圣经、系列生图、科学审核到可编辑出版物交付的完整工作流"
+  brand_color: "#2538A8"
+  default_prompt: "Use $science-illustration-pipeline to build a scientifically accurate and visually consistent illustration series."
+policy:
+  allow_implicit_invocation: true
