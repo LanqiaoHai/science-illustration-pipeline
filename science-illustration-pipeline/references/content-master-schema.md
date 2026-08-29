@@ -1,5 +1,7 @@
 # Content master and audit structure
 
+Start from the [nine-sheet content-master workbook template](../assets/templates/content-master-workbook-template.xlsx). It keeps approved copy, sources, asset indexing, claim-level scientific review, visual review, platform planning, and change history in one editable file. This page defines the fields and status rules.
+
 The content master is the single source of truth. Slides, captions, long-form pages, and platform variants should derive from it rather than being edited independently.
 
 ## Recommended sheets
@@ -37,4 +39,3 @@ Pre-fill what the production team has already checked. Leave only genuine taste,
 ## Minimal templates
 
 Use the files under `assets/templates/` as starting points. They are intentionally tool-neutral CSV/Markdown files so they can be opened in Excel, Sheets, Notion, Airtable, or a script.
-

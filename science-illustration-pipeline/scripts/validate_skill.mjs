@@ -19,9 +19,12 @@ const required = [
   "references/prompt-system.md",
   "references/image-review-rubric.md",
   "references/science-fact-checking.md",
+  "references/scientific-image-audit.md",
   "references/content-master-schema.md",
   "references/publishing-adaptation.md",
+  "references/platform-delivery-plan.md",
   "references/project-case-study.md",
+  "assets/templates/content-master-workbook-template.xlsx",
   "assets/templates/content-master-template.csv",
   "assets/templates/image-review-checklist.csv",
   "assets/templates/prompt-ledger-template.csv",
@@ -70,6 +73,30 @@ for (const file of walk(skillDir)) {
     const header = text.split(/\r?\n/, 1)[0].split(",").map((v) => v.trim());
     if (header.some((v) => !v)) fail("csv-header", "CSV contains an empty header", rel);
     if (new Set(header).size !== header.length) fail("csv-header", "CSV contains duplicate headers", rel);
+  }
+}
+
+// The landing page and forward-test pages are part of the public contract.
+const publicMarkdown = [
+  path.join(repoDir, "README.md"),
+  path.join(repoDir, "MATURITY_AUDIT.md"),
+  ...walk(path.join(repoDir, "evals", "urban-heat-island")).filter((file) => file.endsWith(".md"))
+];
+for (const file of publicMarkdown) {
+  if (!exists(file)) {
+    fail("missing-file", `Missing public documentation: ${path.relative(repoDir, file)}`, path.relative(repoDir, file));
+    continue;
+  }
+  const rel = path.relative(repoDir, file).replaceAll("\\", "/");
+  const text = read(file);
+  if (/C:\\Users\\\d+/i.test(text) || /[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/.test(text)) fail("privacy", "User-specific path or email found in public documentation", rel);
+  const fences = text.split(/\r?\n/).filter((line) => /^\s*```/.test(line)).length;
+  if (fences % 2) fail("markdown-fence", "Unbalanced Markdown code fence", rel);
+  for (const m of text.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+    const target = m[1].split("#")[0];
+    if (!target || /^(https?:|mailto:)/i.test(target)) continue;
+    const resolved = path.resolve(path.dirname(file), decodeURIComponent(target));
+    if (!exists(resolved)) fail("broken-link", `Broken local link: ${target}`, rel);
   }
 }
 
